@@ -2,7 +2,46 @@
 
 这门实战课从一个订单查询开始，逐步完成一套运行在笔记本上的中文客服。顾客能询问退款资格、报告商品少错件、跨会话追踪退款。每个功能都有一笔示例工单、一份开发规格和可复查的验收记录。
 
-**当前可运行第 00 课的 SQLite 练习。** 用 Python 3 在仓库根目录执行下面三行。每次运行都会创建新的内存数据库，使用虚构订单。
+## 运行自然语言查单
+
+在仓库根目录使用 Python 3.12。第一次创建虚拟环境并安装依赖：
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+```
+
+启动 Ollama 本地服务，使用模型 `qwen3:1.7b`。`OLLAMA_HOST` 和 `OLLAMA_MODEL` 可覆盖默认地址 `http://127.0.0.1:11434` 和模型名。[Ollama Linux 指南](https://docs.ollama.com/linux)
+
+```bash
+ollama serve                     # 单独终端；已有服务时直接使用它
+ollama pull qwen3:1.7b           # 在另一个终端执行
+.venv/bin/python -m retail_agent --smoke-model
+.venv/bin/python -m retail_agent --customer A --trace
+```
+
+在同一会话依次输入“我第二新的订单到哪了”“11 月 28 日的订单”“超市那单”。甲的面馆订单 T202 是第二新，11 月 28 日有两笔可选，选超市会定位 T203。甲直接查乙的 T204 会得到统一的查不到提示。用 `/quit` 退出。A、B 是演示顾客身份。数据保存在 `.runtime/orders.sqlite`，复跑保留已有履约记录。
+
+后台验收可以设置 `RETAIL_CPU_THREADS=2`，让 Ollama 使用两个 CPU 线程推理，并在闲置 30 秒后卸载模型。
+
+离线课堂演示和自动测试可以单独运行：
+
+```bash
+.venv/bin/python -m retail_agent --mode rules --today 2026-11-28 --trace '今天的单' '超市那单'
+.venv/bin/python -m unittest discover -s tests -v
+```
+
+`--today` 固定相对日期及未写年份时参照的门店日期，默认使用上海当地日期。教学订单的日期为 2026 年 11 月 27–28 日。候选列表在当前会话内有效。
+
+### 沿着一次请求读代码
+
+[终端入口](retail_agent/__main__.py)绑定演示顾客，[Service](retail_agent/service.py)选择或校验工具、维护候选并组织答复，[Repository](retail_agent/repository.py)执行按顾客过滤的查询。顺位按下单时间和单号降序分页。日期使用左闭右开的整天或整分钟范围。
+
+`--trace` 打印请求编号、模型实际提出的调用、执行方、参数和工具返回。`model` 表示模型选择通过校验，`validated-selector` 表示程序按用户的明确条件修正了模型选择，`service` 表示唯一命中后读取详情，`candidate` 表示从上一轮候选中选定，`rules` 表示显式离线模式。履约状态和时间以工具返回为准。
+
+## 第 00 课的独立练习
+
+用 Python 3 在仓库根目录执行下面三行。每次运行都会创建新的内存数据库，使用虚构订单。
 
 ```bash
 python3 docs/course/lab00/inspect_order.py --customer A --order O1001
@@ -30,7 +69,7 @@ python3 docs/course/lab00/inspect_order.py --customer A --order O1001 --delivere
 2. 顾客说“少了一盒酸奶”。Agent 定位商品行，核对实付和拣货调整，选择解释扣减、追问、提出退款或交给人工。
 3. 顾客第二天问“昨天说退的六块呢？” Agent 找回工单，根据模拟支付回执解释承诺、受理、到账的差别。重复确认同一个操作只产生一笔流水。
 
-前三课将接入 Ollama 和 FastAPI。第 08 课发布可从空库启动的网页客服，第 11 课验收三类复杂工单，第 12–15 课完成评测、训练对照和演示。功能交付以 QA 实测记录为准。
+第 03 课接入 FastAPI 网页。第 08 课发布可从空库启动的网页客服，第 11 课验收三类复杂工单，第 12–15 课完成评测、训练对照和演示。功能交付以 QA 实测记录为准。
 
 ## 参考项目
 

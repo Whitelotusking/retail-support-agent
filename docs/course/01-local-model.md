@@ -6,6 +6,10 @@
 
 顾客先说“这次工单号是 C17”，第二条消息问“我刚说的工单号是什么？”第二次调用需要带上第一次的消息。先预测如果把第一条从请求中移除，会失去哪项事实。
 
+## 实现入口
+
+运行 `.venv/bin/python -m retail_agent --smoke-model`，在[本地模型客户端](../../retail_agent/ollama.py)查看消息列表如何随两次请求变化。
+
 ## 动手过程
 
 1. 在 WSL 终端记录 `nvidia-smi` 和 Python 版本。按 Ollama 官方 Linux 说明安装、启动本地服务，用 `curl -fsS http://127.0.0.1:11434/api/tags` 检查服务与实际本地模型。

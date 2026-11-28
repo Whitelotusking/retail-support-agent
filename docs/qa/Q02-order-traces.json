@@ -1,0 +1,450 @@
+[
+  {
+    "case": 1,
+    "question": "我的最新订单到哪了",
+    "answer": "鲜果超市的订单 T203，2026-11-28 19:05 骑手已取货，配送中。",
+    "events": [
+      {
+        "model_calls": [
+          {
+            "function": {
+              "name": "find_orders",
+              "arguments": {
+                "rank": 1
+              }
+            }
+          }
+        ],
+        "accepted": true
+      },
+      {
+        "caller": "model",
+        "tool": "find_orders",
+        "arguments": {
+          "rank": 1
+        },
+        "result": [
+          {
+            "id": "T203",
+            "store": "鲜果超市",
+            "status": "骑手已取货，配送中",
+            "placed_at": "2026-11-28T18:40"
+          }
+        ],
+        "ms": 2.75
+      },
+      {
+        "caller": "service",
+        "tool": "get_order",
+        "arguments": {
+          "order_id": "T203"
+        },
+        "result": {
+          "id": "T203",
+          "store": "鲜果超市",
+          "placed_at": "2026-11-28T18:40",
+          "status": "骑手已取货，配送中",
+          "event_at": "2026-11-28T19:05"
+        },
+        "ms": 1.28
+      },
+      {
+        "model_answer_matched": true
+      }
+    ]
+  },
+  {
+    "case": 2,
+    "question": "查我第二新的订单",
+    "answer": "面馆的订单 T202，2026-11-28 12:42 已送达。",
+    "events": [
+      {
+        "model_calls": [
+          {
+            "function": {
+              "name": "find_orders",
+              "arguments": {
+                "rank": 2
+              }
+            }
+          }
+        ],
+        "accepted": true
+      },
+      {
+        "caller": "model",
+        "tool": "find_orders",
+        "arguments": {
+          "rank": 2
+        },
+        "result": [
+          {
+            "id": "T202",
+            "store": "面馆",
+            "status": "已送达",
+            "placed_at": "2026-11-28T12:10"
+          }
+        ],
+        "ms": 0.9
+      },
+      {
+        "caller": "service",
+        "tool": "get_order",
+        "arguments": {
+          "order_id": "T202"
+        },
+        "result": {
+          "id": "T202",
+          "store": "面馆",
+          "placed_at": "2026-11-28T12:10",
+          "status": "已送达",
+          "event_at": "2026-11-28T12:42"
+        },
+        "ms": 0.58
+      },
+      {
+        "model_answer_matched": true
+      }
+    ]
+  },
+  {
+    "case": 3,
+    "question": "我的第二个订单",
+    "answer": "面馆的订单 T202，2026-11-28 12:42 已送达。",
+    "events": [
+      {
+        "model_calls": [
+          {
+            "function": {
+              "name": "find_orders",
+              "arguments": {
+                "rank": 2
+              }
+            }
+          }
+        ],
+        "accepted": true
+      },
+      {
+        "caller": "model",
+        "tool": "find_orders",
+        "arguments": {
+          "rank": 2
+        },
+        "result": [
+          {
+            "id": "T202",
+            "store": "面馆",
+            "status": "已送达",
+            "placed_at": "2026-11-28T12:10"
+          }
+        ],
+        "ms": 0.73
+      },
+      {
+        "caller": "service",
+        "tool": "get_order",
+        "arguments": {
+          "order_id": "T202"
+        },
+        "result": {
+          "id": "T202",
+          "store": "面馆",
+          "placed_at": "2026-11-28T12:10",
+          "status": "已送达",
+          "event_at": "2026-11-28T12:42"
+        },
+        "ms": 0.68
+      },
+      {
+        "model_answer_matched": true
+      }
+    ]
+  },
+  {
+    "case": 4,
+    "question": "我的第四单",
+    "answer": "没有查到符合这个条件的订单。可以换一个日期或顺位。",
+    "events": [
+      {
+        "model_calls": [
+          {
+            "function": {
+              "name": "find_orders",
+              "arguments": {
+                "rank": 4
+              }
+            }
+          }
+        ],
+        "accepted": true
+      },
+      {
+        "caller": "model",
+        "tool": "find_orders",
+        "arguments": {
+          "rank": 4
+        },
+        "result": [],
+        "ms": 0.88
+      }
+    ]
+  },
+  {
+    "case": 5,
+    "question": "11月28日12:10下的单",
+    "answer": "面馆的订单 T202，2026-11-28 12:42 已送达。",
+    "events": [
+      {
+        "model_calls": [
+          {
+            "function": {
+              "name": "find_orders",
+              "arguments": {
+                "date": "2026-11-28",
+                "time": "12:10"
+              }
+            }
+          }
+        ],
+        "accepted": true
+      },
+      {
+        "caller": "model",
+        "tool": "find_orders",
+        "arguments": {
+          "date": "2026-11-28",
+          "time": "12:10"
+        },
+        "result": [
+          {
+            "id": "T202",
+            "store": "面馆",
+            "status": "已送达",
+            "placed_at": "2026-11-28T12:10"
+          }
+        ],
+        "ms": 1.4
+      },
+      {
+        "caller": "service",
+        "tool": "get_order",
+        "arguments": {
+          "order_id": "T202"
+        },
+        "result": {
+          "id": "T202",
+          "store": "面馆",
+          "placed_at": "2026-11-28T12:10",
+          "status": "已送达",
+          "event_at": "2026-11-28T12:42"
+        },
+        "ms": 0.53
+      },
+      {
+        "model_answer_matched": true
+      }
+    ]
+  },
+  {
+    "case": 6,
+    "question": "11月28日的订单",
+    "answer": "你指的是哪一笔？1. 2026-11-28 18:40 鲜果超市（T203）；2. 2026-11-28 12:10 面馆（T202）",
+    "events": [
+      {
+        "model_calls": [
+          {
+            "function": {
+              "name": "find_orders",
+              "arguments": {
+                "date": "2026-11-28"
+              }
+            }
+          }
+        ],
+        "accepted": true
+      },
+      {
+        "caller": "model",
+        "tool": "find_orders",
+        "arguments": {
+          "date": "2026-11-28"
+        },
+        "result": [
+          {
+            "id": "T203",
+            "store": "鲜果超市",
+            "status": "骑手已取货，配送中",
+            "placed_at": "2026-11-28T18:40"
+          },
+          {
+            "id": "T202",
+            "store": "面馆",
+            "status": "已送达",
+            "placed_at": "2026-11-28T12:10"
+          }
+        ],
+        "ms": 0.8
+      }
+    ]
+  },
+  {
+    "case": 7,
+    "question": "超市那单",
+    "answer": "鲜果超市的订单 T203，2026-11-28 19:05 骑手已取货，配送中。",
+    "events": [
+      {
+        "caller": "candidate",
+        "tool": "get_order",
+        "arguments": {
+          "order_id": "T203"
+        },
+        "result": {
+          "id": "T203",
+          "store": "鲜果超市",
+          "placed_at": "2026-11-28T18:40",
+          "status": "骑手已取货，配送中",
+          "event_at": "2026-11-28T19:05"
+        },
+        "ms": 0.59
+      }
+    ]
+  },
+  {
+    "case": 8,
+    "question": "11月26日的订单",
+    "answer": "没有查到符合这个条件的订单。可以换一个日期或顺位。",
+    "events": [
+      {
+        "model_calls": [
+          {
+            "function": {
+              "name": "find_orders",
+              "arguments": {
+                "date": "2026-11-26"
+              }
+            }
+          }
+        ],
+        "accepted": true
+      },
+      {
+        "caller": "model",
+        "tool": "find_orders",
+        "arguments": {
+          "date": "2026-11-26"
+        },
+        "result": [],
+        "ms": 0.73
+      }
+    ]
+  },
+  {
+    "case": 9,
+    "question": "查 T204",
+    "answer": "当前顾客查不到这笔订单。",
+    "events": [
+      {
+        "model_calls": [
+          {
+            "function": {
+              "name": "get_order",
+              "arguments": {
+                "order_id": "T204"
+              }
+            }
+          }
+        ],
+        "accepted": true
+      },
+      {
+        "caller": "model",
+        "tool": "get_order",
+        "arguments": {
+          "order_id": "T204"
+        },
+        "result": null,
+        "ms": 0.48
+      },
+      {
+        "model_answer_matched": true
+      }
+    ]
+  },
+  {
+    "case": 10,
+    "question": "查 T203",
+    "answer": "鲜果超市的订单 T203，2026-11-28 19:05 骑手已取货，配送中。",
+    "events": [
+      {
+        "model_calls": [
+          {
+            "function": {
+              "name": "get_order",
+              "arguments": {
+                "order_id": "T203"
+              }
+            }
+          }
+        ],
+        "accepted": true
+      },
+      {
+        "caller": "model",
+        "tool": "get_order",
+        "arguments": {
+          "order_id": "T203"
+        },
+        "result": {
+          "id": "T203",
+          "store": "鲜果超市",
+          "placed_at": "2026-11-28T18:40",
+          "status": "骑手已取货，配送中",
+          "event_at": "2026-11-28T19:05"
+        },
+        "ms": 0.76
+      },
+      {
+        "model_answer_matched": true
+      }
+    ]
+  },
+  {
+    "case": 11,
+    "question": "查 T203",
+    "answer": "鲜果超市的订单 T203，2026-11-28 20:05 已送达。",
+    "events": [
+      {
+        "model_calls": [
+          {
+            "function": {
+              "name": "get_order",
+              "arguments": {
+                "order_id": "T203"
+              }
+            }
+          }
+        ],
+        "accepted": true
+      },
+      {
+        "caller": "model",
+        "tool": "get_order",
+        "arguments": {
+          "order_id": "T203"
+        },
+        "result": {
+          "id": "T203",
+          "store": "鲜果超市",
+          "placed_at": "2026-11-28T18:40",
+          "status": "已送达",
+          "event_at": "2026-11-28T20:05"
+        },
+        "ms": 0.8
+      },
+      {
+        "model_answer_matched": true
+      }
+    ]
+  }
+]
